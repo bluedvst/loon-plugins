@@ -1,0 +1,11 @@
+#!name=Telegram 链接跳转 Reza
+#!desc=将 Telegram 网页的 tg:// 和 telegram:// 唤起链接改为 reza://，保留原始参数。仅作用于 Telegram 短链接网页。
+#!author=ChatGPT
+#!version=1.0.0
+
+[Rewrite]
+^https?://(?:www\.)?(?:t\.me|telegram\.me|telegram\.dog)(?::443)?(?:/|\?|$) response-body-replace-regex (?i)(?:tg|telegram):// reza://
+^https?://(?:www\.)?(?:t\.me|telegram\.me|telegram\.dog)(?::443)?(?:/|\?|$) response-header-replace-regex Location (?i)^(?:tg|telegram):// reza://
+
+[Mitm]
+hostname = t.me, www.t.me, telegram.me, www.telegram.me, telegram.dog, www.telegram.dog
